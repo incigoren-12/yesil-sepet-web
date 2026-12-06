@@ -106,6 +106,15 @@ body{ --bs-body-font-family:"Nunito","Inter",sans-serif; }
 .ys-footer .text-light-emphasis{ color:#c7d4ba !important; }
 .ys-footer-bottom .text-light{ color:#fff !important; }
 
+/* ---- Açılır menü: masaüstünde üzerine gelince / klavye odağında aç ---- */
+@media (min-width: 992px){
+  .ys-header .nav-item.dropdown:hover > .dropdown-menu,
+  .ys-header .nav-item.dropdown:focus-within > .dropdown-menu{ display:block; }
+  .ys-header .nav-item.dropdown > .dropdown-menu{ margin-top:0; }
+}
+/* Birimlerimiz alt menüsünden gelince başlık yapışkan menünün altında kalmasın */
+#online,#magaza,#toptan{ scroll-margin-top:170px; }
+
 /* ---- İletişim / Konum ---- */
 .ys-contact-ico{ flex:0 0 46px;width:46px;height:46px;border-radius:50%;
   background:var(--ys-soft);color:var(--ys-green);

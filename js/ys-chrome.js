@@ -61,12 +61,16 @@
         { label: "Fırın & Ekmek",      href: "urunler.html?cat=firin" },
         { label: "Tüm Ürünler",        href: "urunler.html" }
       ] },
+    { key: "birimler", label: "Birimlerimiz",   href: "birimlerimiz.html", sub: [
+        { label: "Online Sipariş Birimi", href: "birimlerimiz.html#online" },
+        { label: "Mağazalarımız",         href: "birimlerimiz.html#magaza" },
+        { label: "Toptan Satış Birimi",   href: "birimlerimiz.html#toptan" }
+      ] },
     { key: "tarifler", label: "Tarifler", href: "tarifler.html", badge: "Yeni" },
     { key: "duyurular",label: "Duyurular",      href: "duyurular.html" },
     { key: "kurumsal", label: "Kurumsal",       href: "hakkimizda.html", sub: [
         { label: "Hakkımızda",      href: "hakkimizda.html",    key: "hakkimizda" },
         { label: "Misyon & Vizyon", href: "misyon-vizyon.html", key: "misyon" },
-        { label: "Birimlerimiz",    href: "birimlerimiz.html",  key: "birimler" },
         { label: "Rakamlarla",      href: "rakamlarla.html",    key: "rakamlar" }
       ] },
     { key: "iletisim", label: "İletişim",       href: "iletisim.html" }
@@ -158,10 +162,10 @@
             '<h4 class="d-flex align-items-center gap-2 mb-3"><span class="ys-logo-badge"><svg width="20" height="20"><use xlink:href="#leaf"></use></svg></span> Yeşil Sepet</h4>' +
             '<p class="text-light-emphasis">Topraktan sofraya en taze ve organik ürünleri, yerel üreticilerden sizlere ulaştıran online organik marketiniz. 2026’dan beri sağlıklı yaşamın yanında.</p>' +
             '<ul class="list-unstyled d-flex gap-2 mt-3">' +
-              '<li><a href="#" class="btn btn-outline-light rounded-circle p-2"><svg width="16" height="16"><use xlink:href="#facebook"></use></svg></a></li>' +
-              '<li><a href="#" class="btn btn-outline-light rounded-circle p-2"><svg width="16" height="16"><use xlink:href="#twitter"></use></svg></a></li>' +
-              '<li><a href="#" class="btn btn-outline-light rounded-circle p-2"><svg width="16" height="16"><use xlink:href="#instagram"></use></svg></a></li>' +
-              '<li><a href="#" class="btn btn-outline-light rounded-circle p-2"><svg width="16" height="16"><use xlink:href="#youtube"></use></svg></a></li>' +
+              '<li><a href="https://www.facebook.com/yesilsepetorganik" target="_blank" rel="noopener" title="Facebook: /yesilsepetorganik" aria-label="Facebook" class="btn btn-outline-light rounded-circle p-2"><svg width="16" height="16"><use xlink:href="#facebook"></use></svg></a></li>' +
+              '<li><a href="https://x.com/yesilsepetorg" target="_blank" rel="noopener" title="X (Twitter): @yesilsepetorg" aria-label="X (Twitter)" class="btn btn-outline-light rounded-circle p-2"><svg width="16" height="16"><use xlink:href="#twitter"></use></svg></a></li>' +
+              '<li><a href="https://www.instagram.com/yesilsepetorganik" target="_blank" rel="noopener" title="Instagram: @yesilsepetorganik" aria-label="Instagram" class="btn btn-outline-light rounded-circle p-2"><svg width="16" height="16"><use xlink:href="#instagram"></use></svg></a></li>' +
+              '<li><a href="https://www.youtube.com/@yesilsepetorganik" target="_blank" rel="noopener" title="YouTube: @yesilsepetorganik" aria-label="YouTube" class="btn btn-outline-light rounded-circle p-2"><svg width="16" height="16"><use xlink:href="#youtube"></use></svg></a></li>' +
             "</ul>" +
           "</div>" +
           '<div class="col-lg-2 col-md-6 col-6">' +
@@ -186,7 +190,7 @@
           '<div class="col-lg-4 col-md-6">' +
             '<h6 class="text-uppercase mb-3">İletişim</h6>' +
             '<ul class="list-unstyled ys-foot-contact">' +
-              '<li class="d-flex gap-2 mb-2"><svg width="20" height="20"><use xlink:href="#pin"></use></svg> Umuttepe Mah. Kabaoğlu, İzmit / Kocaeli</li>' +
+              '<li class="d-flex gap-2 mb-2"><svg width="20" height="20"><use xlink:href="#pin"></use></svg> Umuttepe Mah. Organik Cad. No:12, Kabaoğlu, 41001 İzmit / Kocaeli</li>' +
               '<li class="d-flex gap-2 mb-2"><svg width="20" height="20"><use xlink:href="#phone"></use></svg> +90 262 123 45 67</li>' +
               '<li class="d-flex gap-2 mb-2"><svg width="20" height="20"><use xlink:href="#mail"></use></svg> destek@yesilsepet.com</li>' +
               '<li class="d-flex gap-2"><svg width="20" height="20"><use xlink:href="#clock"></use></svg> Her gün 08:00 - 22:00</li>' +
@@ -256,7 +260,22 @@
       w.addEventListener("ys:cart-changed", this.updateCart);
       w.addEventListener("ys:fav-changed", this.updateFav);
       if (w.Store) { Store.bindCartButtons(document); Store.bindFavButtons(document); }
+      this.initNavHover();
       this.initReveal();
+    },
+
+    /* Masaüstünde açılır menüler fareyle üzerine gelince açılır (CSS);
+       başlığın kendisine tıklanınca doğrudan ilgili sayfaya gidilir.
+       Böylece alt sayfalara tek tıklamayla ulaşılır. Mobilde dokunarak açılır. */
+    initNavHover: function () {
+      var desktop = w.matchMedia("(min-width: 992px)");
+      document.querySelectorAll(".ys-header .nav-item.dropdown > .dropdown-toggle").forEach(function (t) {
+        t.addEventListener("click", function (e) {
+          if (!desktop.matches) return;
+          e.preventDefault(); e.stopPropagation();
+          w.location.href = t.getAttribute("href");
+        });
+      });
     },
 
     /* Kaydırınca beliren animasyon (dinamik içerikte de çalışır) */
