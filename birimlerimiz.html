@@ -1,0 +1,66 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Birimlerimiz | Yeşil Sepet</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/ys-custom.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>:target{scroll-margin-top:160px}</style>
+</head>
+<body data-page="birimler">
+  <div id="site-header"></div>
+  <div id="page-head"></div>
+
+  <section class="py-5">
+    <div class="container-lg">
+
+      <div id="online" class="row align-items-center g-4 mb-5">
+        <div class="col-lg-6"><img src="images/banner-onlineapp.png" class="img-fluid rounded-4" alt="Online Sipariş"></div>
+        <div class="col-lg-6">
+          <div class="ys-stat-ico mb-2"><svg width="30" height="30"><use xlink:href="#delivery"></use></svg></div>
+          <h3 class="text-secondary">Online Sipariş Birimi</h3>
+          <p class="text-muted">Web sitemiz ve mobil uygulamamız üzerinden 7/24 sipariş verin. Siparişiniz İzmit, Gebze ve çevresine aynı gün, Türkiye geneline ise 1-2 iş gününde ulaşır. Abonelik kutusu hizmetimizle haftalık düzenli teslimat alabilirsiniz.</p>
+          <ul class="text-muted"><li>Aynı gün teslimat (bölgesel)</li><li>Haftalık abonelik kutusu</li><li>Canlı sipariş takibi</li></ul>
+          <a href="urunler.html" class="btn btn-primary rounded-pill px-4">Hemen Sipariş Ver</a>
+        </div>
+      </div>
+
+      <div id="magaza" class="row align-items-center g-4 mb-5 flex-lg-row-reverse">
+        <div class="col-lg-6"><img src="images/banner-ad-2.jpg" class="img-fluid rounded-4" alt="Mağazalarımız"></div>
+        <div class="col-lg-6">
+          <div class="ys-stat-ico mb-2"><svg width="30" height="30"><use xlink:href="#household"></use></svg></div>
+          <h3 class="text-secondary">Mağazalarımız</h3>
+          <p class="text-muted">Kocaeli genelinde 3 fiziksel mağazamızla hizmetinizdeyiz. Taze reyon, fırın ve organik şarküteri bölümlerimizde ürünlerimizi yerinde görebilir, uzman ekibimizden tavsiye alabilirsiniz.</p>
+          <div class="row g-3">
+            <div class="col-md-4"><div class="card border-0 bg-light rounded-4 p-3 h-100"><strong class="text-secondary">İzmit Merkez</strong><small class="text-muted d-block">Organik Cad. No:12</small></div></div>
+            <div class="col-md-4"><div class="card border-0 bg-light rounded-4 p-3 h-100"><strong class="text-secondary">Gebze</strong><small class="text-muted d-block">Çarşı Mah. No:8</small></div></div>
+            <div class="col-md-4"><div class="card border-0 bg-light rounded-4 p-3 h-100"><strong class="text-secondary">Derince</strong><small class="text-muted d-block">Sahil Yolu No:45</small></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="toptan" class="row align-items-center g-4">
+        <div class="col-lg-6"><img src="images/banner-ad-3.jpg" class="img-fluid rounded-4" alt="Toptan Satış"></div>
+        <div class="col-lg-6">
+          <div class="ys-stat-ico mb-2"><svg width="30" height="30"><use xlink:href="#secure"></use></svg></div>
+          <h3 class="text-secondary">Toptan Satış Birimi</h3>
+          <p class="text-muted">Restoran, kafe, otel ve kurumsal müşterilerimiz için toptan organik ürün tedariki sağlıyoruz. Düzenli teslimat, özel fiyatlandırma ve kurumsal faturalandırma avantajlarından yararlanın.</p>
+          <ul class="text-muted"><li>Kurumsal sözleşmeli tedarik</li><li>Hacme göre özel fiyat</li><li>Özel ürün talepleri</li></ul>
+          <a href="iletisim.html" class="btn btn-outline-primary rounded-pill px-4">Teklif Al</a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/ys-data.js?v=4"></script><script src="js/ys-store.js?v=4"></script>
+  <script src="js/ys-chrome.js?v=4"></script><script src="js/ys-pages.js?v=4"></script>
+  <script>document.addEventListener("DOMContentLoaded",function(){ YSPages.pageHead("page-head","Birimlerimiz","Birimlerimiz"); if(location.hash){ setTimeout(function(){ var t=document.querySelector(location.hash); if(t) t.scrollIntoView({behavior:"smooth"}); },300); } });</script>
+</body>
+</html>

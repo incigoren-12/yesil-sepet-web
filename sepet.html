@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sepetim | Yeşil Sepet</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/ys-custom.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-page="">
+  <div id="site-header"></div>
+  <div id="page-head"></div>
+
+  <section class="py-5">
+    <div class="container-lg">
+      <div id="cart-wrap" class="row g-4"></div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/ys-data.js?v=4"></script><script src="js/ys-store.js?v=4"></script>
+  <script src="js/ys-chrome.js?v=4"></script><script src="js/ys-pages.js?v=4"></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    YSPages.pageHead("page-head", "Sepetim", "Sepet");
+    var E = Store.esc;
+    function render(){
+      var items = Store.cartDetailed();
+      var wrap = document.getElementById("cart-wrap");
+      if(!items.length){
+        wrap.innerHTML = '<div class="col-12 text-center py-5"><svg width="80" height="80" class="text-secondary opacity-25"><use xlink:href="#shopping-bag"></use></svg>' +
+          '<h4 class="text-secondary mt-3">Sepetiniz boş</h4><p class="text-muted">Taze ürünleri keşfetmeye başlayın.</p>' +
+          '<a href="urunler.html" class="btn btn-primary rounded-pill px-4">Alışverişe Başla</a></div>';
+        return;
+      }
+      var rows = items.map(function(i){
+        return '<tr>' +
+          '<td><div class="d-flex align-items-center gap-3"><img src="'+i.product.image+'" width="56" height="56" style="object-fit:contain"><a href="urun.html?id='+i.product.id+'" class="text-secondary text-decoration-none fw-semibold">'+E(i.product.name)+'</a></div></td>' +
+          '<td class="text-muted">'+Store.fmt(i.product.price)+'</td>' +
+          '<td><div class="input-group input-group-sm" style="max-width:120px">' +
+            '<button class="btn btn-outline-secondary q-minus" data-id="'+i.product.id+'">−</button>' +
+            '<input class="form-control text-center q-input" data-id="'+i.product.id+'" value="'+i.qty+'" type="number" min="1">' +
+            '<button class="btn btn-outline-secondary q-plus" data-id="'+i.product.id+'">+</button></div></td>' +
+          '<td class="fw-bold text-secondary">'+Store.fmt(i.line)+'</td>' +
+          '<td><button class="btn btn-sm btn-outline-danger rounded-circle q-del" data-id="'+i.product.id+'"><svg width="16" height="16"><use xlink:href="#trash"></use></svg></button></td>' +
+        '</tr>';
+      }).join("");
+      var total = Store.cartTotal();
+      var shipping = total >= 200 || total === 0 ? 0 : 29.90;
+      wrap.innerHTML =
+        '<div class="col-lg-8"><div class="card border-0 shadow-sm rounded-4 p-3"><div class="table-responsive"><table class="table align-middle mb-0">' +
+          '<thead><tr class="text-muted small text-uppercase"><th>Ürün</th><th>Fiyat</th><th>Adet</th><th>Tutar</th><th></th></tr></thead>' +
+          '<tbody>'+rows+'</tbody></table></div>' +
+          '<div class="d-flex justify-content-between mt-3"><a href="urunler.html" class="btn btn-outline-secondary rounded-pill">← Alışverişe Devam</a>' +
+          '<button class="btn btn-outline-danger rounded-pill" id="clear-cart">Sepeti Boşalt</button></div></div></div>' +
+        '<div class="col-lg-4"><div class="card border-0 shadow-sm rounded-4 p-4">' +
+          '<h5 class="text-secondary">Sipariş Özeti</h5>' +
+          '<div class="d-flex justify-content-between py-2"><span class="text-muted">Ara Toplam</span><span>'+Store.fmt(total)+'</span></div>' +
+          '<div class="d-flex justify-content-between py-2 border-bottom"><span class="text-muted">Kargo</span><span>'+(shipping===0?'<span class="text-primary">Ücretsiz</span>':Store.fmt(shipping))+'</span></div>' +
+          (shipping>0?'<small class="text-muted d-block py-2">200₺ üzeri alışverişte kargo ücretsiz! ('+Store.fmt(200-total)+' kaldı)</small>':'') +
+          '<div class="d-flex justify-content-between py-2"><strong class="text-secondary">Genel Toplam</strong><strong class="text-primary fs-5">'+Store.fmt(total+shipping)+'</strong></div>' +
+          '<button class="btn btn-primary rounded-pill w-100 mt-2" id="checkout">Siparişi Tamamla</button>' +
+        '</div></div>';
+
+      wrap.querySelectorAll(".q-plus").forEach(function(b){ b.onclick=function(){ var id=b.dataset.id; var it=Store.getCart().filter(function(x){return x.id===id;})[0]; Store.setQty(id,(it?it.qty:1)+1); render(); }; });
+      wrap.querySelectorAll(".q-minus").forEach(function(b){ b.onclick=function(){ var id=b.dataset.id; var it=Store.getCart().filter(function(x){return x.id===id;})[0]; Store.setQty(id,Math.max(1,(it?it.qty:1)-1)); render(); }; });
+      wrap.querySelectorAll(".q-input").forEach(function(inp){ inp.onchange=function(){ Store.setQty(inp.dataset.id, Math.max(1,parseInt(inp.value,10)||1)); render(); }; });
+      wrap.querySelectorAll(".q-del").forEach(function(b){ b.onclick=function(){ Store.removeFromCart(b.dataset.id); render(); }; });
+      document.getElementById("clear-cart").onclick=function(){ if(confirm("Sepeti boşaltmak istediğinize emin misiniz?")){ Store.clearCart(); render(); } };
+      document.getElementById("checkout").onclick=function(){ Store.toast("Demo: Siparişiniz alındı! Teşekkürler 🌿"); Store.clearCart(); render(); };
+    }
+    render();
+  });
+  </script>
+</body>
+</html>

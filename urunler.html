@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ürünlerimiz | Yeşil Sepet</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/ys-custom.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-page="urunler">
+  <div id="site-header"></div>
+  <div id="page-head"></div>
+
+  <section class="py-5">
+    <div class="container-lg">
+      <div class="row g-4">
+        <!-- Sidebar filtre -->
+        <aside class="col-lg-3">
+          <div class="card border-0 shadow-sm rounded-4 p-3 mb-3">
+            <h6 class="text-secondary text-uppercase">Kategoriler</h6>
+            <div id="cat-filter" class="list-group list-group-flush"></div>
+          </div>
+          <div class="card border-0 shadow-sm rounded-4 p-3">
+            <h6 class="text-secondary text-uppercase">Özellikler</h6>
+            <div id="tag-filter"></div>
+          </div>
+        </aside>
+        <!-- Ürünler -->
+        <div class="col-lg-9">
+          <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
+            <p class="text-muted mb-0" id="result-count"></p>
+            <select id="sort" class="form-select w-auto rounded-pill">
+              <option value="default">Önerilen Sıralama</option>
+              <option value="price-asc">Fiyat: Artan</option>
+              <option value="price-desc">Fiyat: Azalan</option>
+              <option value="rating">Puana Göre</option>
+            </select>
+          </div>
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3" id="product-list"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="modal fade" id="annModal" tabindex="-1"><div class="modal-dialog modal-lg modal-dialog-centered"><div class="modal-content border-0 rounded-4 overflow-hidden" id="annModalContent"></div></div></div>
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/ys-data.js?v=4"></script>
+  <script src="js/ys-store.js?v=4"></script>
+  <script src="js/ys-chrome.js?v=4"></script>
+  <script src="js/ys-pages.js?v=4"></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var cat = Store.param("cat") || "all";
+    var q = (Store.param("q") || "").toLowerCase();
+    var activeTags = [];
+    var title = "Tüm Ürünler";
+    if (cat !== "all") { var c = Store.categories.filter(function(x){return x.id===cat;})[0]; if(c) title = c.name; }
+    if (q) title = "“" + q + "” için sonuçlar";
+    YSPages.pageHead("page-head", title, "Ürünlerimiz");
+
+    // kategori filtresi
+    var cf = document.getElementById("cat-filter");
+    cf.innerHTML = '<a href="urunler.html" class="list-group-item list-group-item-action border-0 ' + (cat==="all"?"active":"") + '">Tümü</a>' +
+      Store.categories.map(function(c){
+        return '<a href="urunler.html?cat='+c.id+'" class="list-group-item list-group-item-action border-0 '+(cat===c.id?"active":"")+'">'+c.name+'</a>';
+      }).join("");
+
+    // özellik (tag) filtresi
+    var allTags = ["organik","yerel","vegan","glutensiz","katkısız"];
+    document.getElementById("tag-filter").innerHTML = allTags.map(function(t){
+      return '<div class="form-check"><input class="form-check-input tag-chk" type="checkbox" value="'+t+'" id="t-'+t+'"><label class="form-check-label" for="t-'+t+'">'+Store.tagLabel(t)+'</label></div>';
+    }).join("");
+
+    function apply(){
+      var list = cat==="all" ? Store.getProducts() : Store.getProductsByCategory(cat);
+      if (q) list = list.filter(function(p){ return (p.name+" "+p.desc).toLowerCase().indexOf(q)>-1; });
+      if (activeTags.length) list = list.filter(function(p){ return activeTags.every(function(t){return (p.tags||[]).indexOf(t)>-1;}); });
+      var sort = document.getElementById("sort").value;
+      if(sort==="price-asc") list.sort(function(a,b){return a.price-b.price;});
+      if(sort==="price-desc") list.sort(function(a,b){return b.price-a.price;});
+      if(sort==="rating") list.sort(function(a,b){return b.rating-a.rating;});
+      document.getElementById("result-count").textContent = list.length + " ürün listeleniyor";
+      YSPages.renderProductGrid("product-list", list);
+    }
+    document.querySelectorAll(".tag-chk").forEach(function(chk){
+      chk.addEventListener("change", function(){
+        activeTags = Array.prototype.slice.call(document.querySelectorAll(".tag-chk:checked")).map(function(c){return c.value;});
+        apply();
+      });
+    });
+    document.getElementById("sort").addEventListener("change", apply);
+    apply();
+  });
+  </script>
+</body>
+</html>

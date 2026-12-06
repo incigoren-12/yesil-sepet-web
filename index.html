@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yeşil Sepet | Organik Market - Topraktan Sofraya</title>
+  <meta name="description" content="Yeşil Sepet organik market: taze meyve-sebze, yerel üreticiden kahvaltılık, fırın ve doğal ürünler kapınızda.">
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.css">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/ys-custom.css?v=4">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-page="home">
+
+  <div id="site-header"></div>
+
+  <!-- ============ HERO + OTOMATİK SLIDER ============ -->
+  <section class="ys-hero py-5">
+    <div class="container-lg">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-5">
+          <span class="ys-tag ys-tag-lg mb-3 d-inline-flex align-items-center gap-2">🌿 %100 Doğal &amp; Organik Market</span>
+          <h1 class="display-2 fw-bold text-secondary ys-hero-title">Topraktan <span class="ys-hl">Sofraya</span> Taze Lezzet</h1>
+          <p class="fs-5 text-muted">Sertifikalı organik ürünleri yerel üreticilerden alır, dalından sofranıza taşırız. Katkısız, taze ve izlenebilir &mdash; çünkü <strong class="text-secondary">ne yediğiniz</strong> önemli.</p>
+          <div class="d-flex gap-3 flex-wrap">
+            <a href="urunler.html" class="btn btn-primary btn-lg rounded-pill px-4 d-inline-flex align-items-center gap-2">Alışverişe Başla <svg width="18" height="18"><use xlink:href="#arrow-right"></use></svg></a>
+            <a href="tarifler.html" class="btn btn-outline-secondary btn-lg rounded-pill px-4">Tarifleri Keşfet</a>
+          </div>
+
+          <!-- Güven satırı: puan + hızlı teslimat -->
+          <div class="ys-hero-trust d-flex align-items-center gap-3 flex-wrap mt-4">
+            <div class="d-flex flex-column">
+              <span class="ys-stars" aria-hidden="true">★★★★★</span>
+              <small class="text-muted"><strong class="text-secondary">4.9/5</strong> &middot; 52.000+ mutlu müşteri</small>
+            </div>
+            <span class="ys-trust-sep d-none d-sm-block"></span>
+            <div class="d-flex align-items-center gap-2">
+              <span class="ys-trust-ico"><svg width="20" height="20"><use xlink:href="#delivery"></use></svg></span>
+              <small class="text-muted"><strong class="text-secondary">Aynı gün</strong><br>kapıda teslim</small>
+            </div>
+          </div>
+
+          <!-- Bölmeli istatistikler -->
+          <div class="ys-hero-stats d-flex mt-4">
+            <div class="ys-hero-stat"><div class="fs-3 fw-bold text-secondary">14B+</div><small class="text-muted text-uppercase">Ürün Çeşidi</small></div>
+            <div class="ys-hero-stat"><div class="fs-3 fw-bold text-secondary">52B+</div><small class="text-muted text-uppercase">Mutlu Müşteri</small></div>
+            <div class="ys-hero-stat"><div class="fs-3 fw-bold text-secondary">320</div><small class="text-muted text-uppercase">Yerel Üretici</small></div>
+          </div>
+        </div>
+        <div class="col-lg-7">
+          <!-- Otomatik ilerleyen, tıklanabilir ürün slider'ı -->
+          <div class="ys-hero-slider-wrap position-relative">
+            <span class="ys-hero-float ys-hero-float-ship">
+              <svg width="18" height="18"><use xlink:href="#delivery"></use></svg> 200₺ üzeri ücretsiz kargo
+            </span>
+            <span class="ys-hero-float ys-hero-float-eco">
+              <svg width="18" height="18"><use xlink:href="#leaf"></use></svg> Sertifikalı Organik
+            </span>
+            <div class="swiper main-swiper ys-hero-swiper rounded-4 bg-white shadow-sm">
+              <div class="swiper-wrapper" id="hero-slides"></div>
+              <div class="swiper-pagination"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Avantaj kartları -->
+      <div class="row row-cols-1 row-cols-md-3 g-3 mt-4">
+        <div class="col"><div class="ys-feature-card card border-0 bg-primary text-white p-3 h-100"><div class="d-flex gap-3 align-items-center"><svg width="46" height="46"><use xlink:href="#fresh"></use></svg><div><h5 class="text-white mb-1">Taze &amp; Günlük</h5><p class="mb-0 small">Her sabah tarladan toplanır.</p></div></div></div></div>
+        <div class="col"><div class="ys-feature-card card border-0 bg-secondary text-white p-3 h-100"><div class="d-flex gap-3 align-items-center"><svg width="46" height="46"><use xlink:href="#organic"></use></svg><div><h5 class="text-white mb-1">%100 Organik</h5><p class="mb-0 small">Sertifikalı, katkısız üretim.</p></div></div></div></div>
+        <div class="col"><div class="ys-feature-card card border-0 text-white p-3 h-100" style="background:var(--ys-orange)"><div class="d-flex gap-3 align-items-center"><svg width="46" height="46"><use xlink:href="#delivery"></use></svg><div><h5 class="text-white mb-1">Ücretsiz Teslimat</h5><p class="mb-0 small">200₺ üzeri siparişlerde.</p></div></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ KATEGORİLER ============ -->
+  <section class="py-5">
+    <div class="container-lg">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h2 class="ys-section-title">Kategoriler</h2>
+        <a href="urunler.html" class="btn btn-outline-primary rounded-pill">Tümünü Gör</a>
+      </div>
+      <div class="row row-cols-2 row-cols-md-3 row-cols-lg-6 g-3" id="category-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ DUYURULAR / KAMPANYALAR (min 5) ============ -->
+  <section class="py-5 bg-light">
+    <div class="container-lg">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+          <h2 class="ys-section-title">Duyurular &amp; Kampanyalar</h2>
+          <p class="text-muted mb-0">Fırsatları kaçırmayın — karta tıklayın, detayı açılır pencerede görün.</p>
+        </div>
+        <a href="duyurular.html" class="btn btn-primary rounded-pill px-4">Daha Fazla</a>
+      </div>
+      <div class="row g-4" id="announcement-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ ÖNE ÇIKAN ÜRÜNLER ============ -->
+  <section class="py-5">
+    <div class="container-lg">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h2 class="ys-section-title">Öne Çıkan Ürünler</h2>
+        <a href="urunler.html" class="btn btn-outline-primary rounded-pill">Tümünü Gör</a>
+      </div>
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-3" id="featured-list"></div>
+    </div>
+  </section>
+
+  <!-- ============ YENİLİKÇİ ÖZELLİK TANITIMI: TARİF → SEPET ============ -->
+  <section class="py-5" style="background:var(--ys-soft)">
+    <div class="container-lg">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-6">
+          <span class="ys-tag mb-2 d-inline-block">✨ Yenilikçi Özellik</span>
+          <h2 class="fw-bold text-secondary">Tarif Seç, Malzemeler <span class="text-primary">Sepete Gelsin</span></h2>
+          <p class="text-muted fs-5">Akıllı Tarif Asistanı ile bir yemek seçin; tüm malzemeleri tek tıkla sepetinize ekleyin. Alışveriş listesi derdine son!</p>
+          <a href="tarifler.html" class="btn btn-primary btn-lg rounded-pill px-4">Tarifleri Dene</a>
+        </div>
+        <div class="col-lg-6">
+          <div class="row g-3" id="recipe-teaser"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ RAKAMLARLA TEASER ============ -->
+  <section class="py-5">
+    <div class="container-lg">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <h2 class="ys-section-title">Rakamlarla Yeşil Sepet</h2>
+        <a href="rakamlarla.html" class="btn btn-outline-primary rounded-pill">Detaylı İstatistikler</a>
+      </div>
+      <div class="row row-cols-2 row-cols-lg-4 g-3" id="stats-teaser"></div>
+    </div>
+  </section>
+
+  <!-- ============ KONUM / HARİTA ============ -->
+  <section class="py-5 bg-light">
+    <div class="container-lg">
+      <div class="d-flex justify-content-between align-items-center mb-4 flex-wrap gap-2">
+        <div>
+          <h2 class="ys-section-title">Bize Ulaşın</h2>
+          <p class="text-muted mb-0">Mağazamızın konumu ve iletişim bilgileri.</p>
+        </div>
+        <a href="iletisim.html" class="btn btn-outline-primary rounded-pill">İletişim Sayfası</a>
+      </div>
+      <div class="row g-4 align-items-stretch">
+        <!-- Sol: iletişim bilgileri -->
+        <div class="col-lg-5">
+          <div class="card border-0 shadow-sm rounded-4 p-4 h-100">
+            <ul class="list-unstyled m-0 ys-contact-list">
+              <li class="d-flex gap-3 mb-4">
+                <span class="ys-contact-ico"><svg width="22" height="22"><use xlink:href="#pin"></use></svg></span>
+                <div><h6 class="text-secondary mb-1">Adres</h6><p class="text-muted mb-0">Umuttepe Mah. Kabaoğlu, İzmit / Kocaeli</p></div>
+              </li>
+              <li class="d-flex gap-3 mb-4">
+                <span class="ys-contact-ico"><svg width="22" height="22"><use xlink:href="#phone"></use></svg></span>
+                <div><h6 class="text-secondary mb-1">Telefon</h6><a href="tel:+902621234567" class="text-muted text-decoration-none">+90 262 123 45 67</a></div>
+              </li>
+              <li class="d-flex gap-3 mb-4">
+                <span class="ys-contact-ico"><svg width="22" height="22"><use xlink:href="#mail"></use></svg></span>
+                <div><h6 class="text-secondary mb-1">E-posta</h6><a href="mailto:destek@yesilsepet.com" class="text-muted text-decoration-none">destek@yesilsepet.com</a></div>
+              </li>
+              <li class="d-flex gap-3">
+                <span class="ys-contact-ico"><svg width="22" height="22"><use xlink:href="#clock"></use></svg></span>
+                <div><h6 class="text-secondary mb-1">Çalışma Saatleri</h6><p class="text-muted mb-0">Her gün 08:00 - 22:00</p></div>
+              </li>
+            </ul>
+          </div>
+        </div>
+        <!-- Sağ: harita -->
+        <div class="col-lg-7">
+          <div class="card border-0 shadow-sm rounded-4 p-2 h-100 ys-map">
+            <iframe src="https://www.google.com/maps?q=40.8228311,29.930956&z=16&output=embed" allowfullscreen loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Yeşil Sepet Konum"></iframe>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Duyuru Modal -->
+  <div class="modal fade" id="annModal" tabindex="-1">
+    <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content border-0 rounded-4 overflow-hidden" id="annModalContent"></div>
+    </div>
+  </div>
+
+  <div id="site-footer"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@9/swiper-bundle.min.js"></script>
+  <script src="js/ys-data.js?v=4"></script>
+  <script src="js/ys-store.js?v=4"></script>
+  <script src="js/ys-chrome.js?v=4"></script>
+  <script src="js/ys-pages.js?v=4"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      YSPages.renderHero("hero-slides");
+      YSPages.renderCategories("category-list");
+      YSPages.renderAnnouncementCards("announcement-list", 6);
+      YSPages.renderProductGrid("featured-list", Store.getProducts().slice(0, 8));
+      YSPages.renderRecipeTeaser("recipe-teaser");
+      YSPages.renderStatsCards("stats-teaser", Store.stats.highlights);
+
+      // Otomatik ilerleyen hero slider
+      new Swiper(".ys-hero-swiper", {
+        loop: true, speed: 600,
+        autoplay: { delay: 3500, disableOnInteraction: false },
+        pagination: { el: ".ys-hero-swiper .swiper-pagination", clickable: true }
+      });
+    });
+  </script>
+</body>
+</html>

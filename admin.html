@@ -1,0 +1,240 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yönetim Paneli | Yeşil Sepet</title>
+  <!-- Giriş kontrolü: yalnızca "admin" rolü panele girebilir.
+       Giriş yoksa giriş sayfasına; giriş var ama yetkisizse ana sayfaya yönlendir. -->
+  <script>if(sessionStorage.getItem("ys_role")!=="admin"){location.replace(sessionStorage.getItem("ys_auth")==="1"?"index.html":"giris.html");}</script>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="css/vendor.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="css/ys-custom.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body data-page="">
+  <div id="site-header"></div>
+  <div id="page-head"></div>
+
+  <section class="py-5">
+    <div class="container-lg">
+      <div class="alert alert-warning rounded-4 border-0 d-flex gap-2 align-items-center flex-wrap">
+        <svg width="24" height="24"><use xlink:href="#secure"></use></svg>
+        <div class="flex-grow-1"><strong>İçerik Yönetim Paneli (Arka Yüz).</strong> Buradan eklenen ürün ve duyurular tarayıcınızda (localStorage) saklanır ve sitenin ön yüzüne yansır. Sunucu tarafı kod çalışmaz.</div>
+        <span class="text-secondary small">👤 <strong id="admin-username">inci</strong></span>
+        <button id="logout-btn" class="btn btn-sm btn-outline-danger rounded-pill">Çıkış Yap</button>
+      </div>
+
+      <div class="row g-4">
+        <div class="col-lg-3">
+          <div class="ys-admin-side p-3">
+            <nav class="nav flex-column" id="admin-nav">
+              <a class="nav-link active" data-tab="dash" href="#">📊 Genel Bakış</a>
+              <a class="nav-link" data-tab="products" href="#">🥬 Ürün Yönetimi</a>
+              <a class="nav-link" data-tab="anns" href="#">📢 Duyuru Yönetimi</a>
+              <a class="nav-link" data-tab="settings" href="#">⚙️ Ayarlar</a>
+            </nav>
+          </div>
+        </div>
+        <div class="col-lg-9">
+
+          <!-- Dashboard -->
+          <div class="admin-tab" id="tab-dash">
+            <div class="row row-cols-2 row-cols-lg-3 g-3" id="dash-cards"></div>
+          </div>
+
+          <!-- Ürünler -->
+          <div class="admin-tab d-none" id="tab-products">
+            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+              <h5 class="text-secondary">Yeni Ürün Ekle</h5>
+              <form id="product-form" class="row g-3">
+                <div class="col-md-6"><label class="form-label">Ürün Adı *</label><input name="name" class="form-control" required></div>
+                <div class="col-md-3"><label class="form-label">Kategori</label><select name="category" class="form-select" id="pf-cat"></select></div>
+                <div class="col-md-3"><label class="form-label">Birim</label><input name="unit" class="form-control" value="adet"></div>
+                <div class="col-md-3"><label class="form-label">Fiyat (₺) *</label><input name="price" type="number" step="0.01" class="form-control" required></div>
+                <div class="col-md-3"><label class="form-label">Eski Fiyat (₺)</label><input name="oldPrice" type="number" step="0.01" class="form-control" value="0"></div>
+                <div class="col-md-3"><label class="form-label">Stok</label><input name="stock" type="number" class="form-control" value="50"></div>
+                <div class="col-md-3"><label class="form-label">Puan (0-5)</label><input name="rating" type="number" step="0.5" min="0" max="5" class="form-control" value="4.5"></div>
+                <div class="col-12"><label class="form-label">Özellikler</label><div id="pf-tags" class="d-flex flex-wrap gap-3"></div></div>
+                <div class="col-md-6"><label class="form-label">Görsel (hazır seç)</label><select name="image" class="form-select" id="pf-img"></select></div>
+                <div class="col-md-6"><label class="form-label">veya Görsel Yükle</label><input type="file" accept="image/*" class="form-control" id="pf-upload"></div>
+                <div class="col-12"><label class="form-label">Açıklama</label><textarea name="desc" rows="3" class="form-control"></textarea></div>
+                <div class="col-12"><button class="btn btn-primary rounded-pill px-4"><svg width="18" height="18"><use xlink:href="#plus"></use></svg> Ürünü Kaydet</button></div>
+              </form>
+            </div>
+            <div class="card border-0 shadow-sm rounded-4 p-3">
+              <h6 class="text-secondary px-2">Mevcut Ürünler (<span id="pcount">0</span>)</h6>
+              <div class="table-responsive"><table class="table align-middle"><tbody id="product-rows"></tbody></table></div>
+            </div>
+          </div>
+
+          <!-- Duyurular -->
+          <div class="admin-tab d-none" id="tab-anns">
+            <div class="card border-0 shadow-sm rounded-4 p-4 mb-4">
+              <h5 class="text-secondary">Yeni Duyuru Ekle</h5>
+              <form id="ann-form" class="row g-3">
+                <div class="col-md-8"><label class="form-label">Başlık *</label><input name="title" class="form-control" required></div>
+                <div class="col-md-2"><label class="form-label">Tip</label><select name="type" class="form-select"><option value="duyuru">Duyuru</option><option value="kampanya">Kampanya</option><option value="firsat">Fırsat</option></select></div>
+                <div class="col-md-2"><label class="form-label">Tarih</label><input name="date" type="date" class="form-control"></div>
+                <div class="col-12"><label class="form-label">Özet *</label><input name="summary" class="form-control" required></div>
+                <div class="col-12"><label class="form-label">İçerik *</label><textarea name="body" rows="4" class="form-control" required></textarea></div>
+                <div class="col-md-6"><label class="form-label">Kapak Görseli (hazır seç)</label><select name="image" class="form-select" id="af-img"></select></div>
+                <div class="col-md-6"><label class="form-label">veya Görsel Yükle</label><input type="file" accept="image/*" class="form-control" id="af-upload"></div>
+                <div class="col-12">
+                  <label class="form-label">Ekler (PDF / Word / Resim)</label>
+                  <div id="att-list"></div>
+                  <button type="button" class="btn btn-sm btn-outline-primary rounded-pill mt-2" id="add-att">+ Ek Dosya Ekle</button>
+                </div>
+                <div class="col-12"><button class="btn btn-primary rounded-pill px-4"><svg width="18" height="18"><use xlink:href="#plus"></use></svg> Duyuruyu Kaydet</button></div>
+              </form>
+            </div>
+            <div class="card border-0 shadow-sm rounded-4 p-3">
+              <h6 class="text-secondary px-2">Mevcut Duyurular (<span id="acount">0</span>)</h6>
+              <div class="table-responsive"><table class="table align-middle"><tbody id="ann-rows"></tbody></table></div>
+            </div>
+          </div>
+
+          <!-- Ayarlar -->
+          <div class="admin-tab d-none" id="tab-settings">
+            <div class="card border-0 shadow-sm rounded-4 p-4">
+              <h5 class="text-secondary">Ayarlar</h5>
+              <p class="text-muted">Tüm ürün, duyuru ve değişiklikleri varsayılan içeriğe sıfırlayabilirsiniz. Bu işlem geri alınamaz.</p>
+              <button class="btn btn-outline-danger rounded-pill" id="reset-btn"><svg width="18" height="18"><use xlink:href="#trash"></use></svg> Varsayılana Sıfırla</button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div id="site-footer"></div>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/ys-data.js?v=4"></script><script src="js/ys-store.js?v=4"></script>
+  <script src="js/ys-chrome.js?v=4"></script><script src="js/ys-pages.js?v=4"></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    YSPages.pageHead("page-head", "Yönetim Paneli", "Admin");
+    var E = Store.esc;
+    var _au = document.getElementById("admin-username");
+    if (_au && Store.auth.displayName()) _au.textContent = Store.auth.displayName();
+    var IMAGES = ["images/product-thumb-1.png","images/product-thumb-2.png","images/product-thumb-3.png","images/product-thumb-4.png","images/product-thumb-5.png","images/product-thumb-6.png","images/banner-ad-1.jpg","images/banner-ad-2.jpg","images/banner-ad-3.jpg","images/banner-newsletter.jpg","images/sample-image.jpg"];
+    var TAGS = ["organik","yerel","vegan","glutensiz","katkısız"];
+
+    // sekme değişimi
+    document.querySelectorAll("#admin-nav .nav-link").forEach(function(a){
+      a.addEventListener("click", function(e){ e.preventDefault();
+        document.querySelectorAll("#admin-nav .nav-link").forEach(function(x){x.classList.remove("active");});
+        a.classList.add("active");
+        document.querySelectorAll(".admin-tab").forEach(function(t){t.classList.add("d-none");});
+        document.getElementById("tab-"+a.dataset.tab).classList.remove("d-none");
+      });
+    });
+
+    // doldur: kategori & görsel seçimleri & etiketler
+    document.getElementById("pf-cat").innerHTML = Store.categories.map(function(c){return '<option value="'+c.id+'">'+c.name+'</option>';}).join("");
+    document.getElementById("pf-img").innerHTML = IMAGES.map(function(i){return '<option value="'+i+'">'+i.split("/").pop()+'</option>';}).join("");
+    document.getElementById("af-img").innerHTML = IMAGES.map(function(i){return '<option value="'+i+'">'+i.split("/").pop()+'</option>';}).join("");
+    document.getElementById("pf-tags").innerHTML = TAGS.map(function(t){return '<div class="form-check"><input class="form-check-input pf-tag" type="checkbox" value="'+t+'" id="pt-'+t+'"><label class="form-check-label" for="pt-'+t+'">'+Store.tagLabel(t)+'</label></div>';}).join("");
+
+    function fileToDataURL(file, cb){ var r=new FileReader(); r.onload=function(){cb(r.result);}; r.readAsDataURL(file); }
+
+    // ---- Dashboard ----
+    function dash(){
+      document.getElementById("dash-cards").innerHTML =
+        [["Ürün", Store.getProducts().length, "fruits"],
+         ["Duyuru", Store.getAnnouncements().length, "mail"],
+         ["Kategori", Store.categories.length, "household"],
+         ["Tarif", Store.getRecipes().length, "fresh"],
+         ["Sepetteki Ürün", Store.cartCount(), "cart"],
+         ["Yerel Üretici", Store.stats.highlights[0].value, "organic"]
+        ].map(function(c){
+          return '<div class="col"><div class="ys-stat"><div class="ys-stat-ico"><svg width="28" height="28"><use xlink:href="#'+c[2]+'"></use></svg></div><h3>'+c[1]+'</h3><p class="text-muted mb-0">'+c[0]+'</p></div></div>';
+        }).join("");
+    }
+
+    // ---- Ürün tablosu ----
+    function prodRows(){
+      var list = Store.getProducts();
+      document.getElementById("pcount").textContent = list.length;
+      document.getElementById("product-rows").innerHTML = list.map(function(p){
+        return '<tr><td><img src="'+p.image+'" width="40" height="40" style="object-fit:contain"></td>' +
+          '<td><strong class="text-secondary">'+E(p.name)+'</strong><br><small class="text-muted">'+E((Store.categories.filter(function(c){return c.id===p.category;})[0]||{}).name||p.category)+'</small></td>' +
+          '<td>'+Store.fmt(p.price)+'</td>' +
+          '<td class="text-end"><button class="btn btn-sm btn-outline-danger rounded-circle del-prod" data-id="'+p.id+'"><svg width="14" height="14"><use xlink:href="#trash"></use></svg></button></td></tr>';
+      }).join("");
+      document.querySelectorAll(".del-prod").forEach(function(b){ b.onclick=function(){ if(confirm("Ürün silinsin mi?")){ Store.deleteProduct(b.dataset.id); prodRows(); dash(); } }; });
+    }
+
+    document.getElementById("product-form").addEventListener("submit", function(e){
+      e.preventDefault(); var f=this.elements;
+      function saveWith(img){
+        Store.addProduct({
+          name: f.name.value, category: f.category.value, unit: f.unit.value||"adet",
+          price: parseFloat(f.price.value)||0, oldPrice: parseFloat(f.oldPrice.value)||0,
+          stock: parseInt(f.stock.value,10)||0, rating: parseFloat(f.rating.value)||4.5, reviews: 0,
+          image: img, large: img, carbon: 2,
+          tags: Array.prototype.slice.call(document.querySelectorAll(".pf-tag:checked")).map(function(c){return c.value;}),
+          desc: f.desc.value
+        });
+        e.target.reset(); prodRows(); dash(); Store.toast("Ürün eklendi ✓");
+      }
+      var up=document.getElementById("pf-upload");
+      if(up.files[0]) fileToDataURL(up.files[0], saveWith); else saveWith(f.image.value);
+    });
+
+    // ---- Duyuru ekleri (repeater) ----
+    function addAttRow(){
+      var div=document.createElement("div");
+      div.className="input-group mb-2";
+      div.innerHTML='<input type="file" accept=".pdf,.doc,.docx,image/*" class="form-control att-file">' +
+        '<button type="button" class="btn btn-outline-danger att-rm">×</button>';
+      document.getElementById("att-list").appendChild(div);
+      div.querySelector(".att-rm").onclick=function(){ div.remove(); };
+    }
+    document.getElementById("add-att").onclick=addAttRow;
+
+    function annRows(){
+      var list = Store.getAnnouncements();
+      document.getElementById("acount").textContent = list.length;
+      document.getElementById("ann-rows").innerHTML = list.map(function(a){
+        return '<tr><td><img src="'+a.image+'" width="56" height="40" style="object-fit:cover"></td>' +
+          '<td><strong class="text-secondary">'+E(a.title)+'</strong><br><small class="text-muted">'+Store.typeLabel(a.type)+' · '+Store.fmtDate(a.date)+' · '+((a.attachments||[]).length)+' ek</small></td>' +
+          '<td class="text-end"><button class="btn btn-sm btn-outline-danger rounded-circle del-ann" data-id="'+a.id+'"><svg width="14" height="14"><use xlink:href="#trash"></use></svg></button></td></tr>';
+      }).join("");
+      document.querySelectorAll(".del-ann").forEach(function(b){ b.onclick=function(){ if(confirm("Duyuru silinsin mi?")){ Store.deleteAnnouncement(b.dataset.id); annRows(); dash(); } }; });
+    }
+
+    document.getElementById("ann-form").addEventListener("submit", function(e){
+      e.preventDefault(); var f=this.elements;
+      // ekleri topla (dosya adı + tip)
+      var atts=[];
+      document.querySelectorAll(".att-file").forEach(function(inp){
+        if(inp.files[0]){ var n=inp.files[0].name.toLowerCase();
+          var t = n.endsWith(".pdf")?"pdf":(n.endsWith(".doc")||n.endsWith(".docx"))?"word":"image";
+          atts.push({name: inp.files[0].name, type: t});
+        }
+      });
+      function saveWith(img){
+        Store.addAnnouncement({
+          title: f.title.value, type: f.type.value, date: f.date.value || new Date().toISOString().slice(0,10),
+          summary: f.summary.value, body: f.body.value, image: img, attachments: atts
+        });
+        e.target.reset(); document.getElementById("att-list").innerHTML=""; annRows(); dash(); Store.toast("Duyuru eklendi ✓");
+      }
+      var up=document.getElementById("af-upload");
+      if(up.files[0]) fileToDataURL(up.files[0], saveWith); else saveWith(f.image.value);
+    });
+
+    document.getElementById("reset-btn").onclick=function(){
+      if(confirm("Tüm içerik varsayılana sıfırlansın mı?")){ Store.resetAll(); prodRows(); annRows(); dash(); Store.toast("Varsayılana sıfırlandı"); }
+    };
+
+    document.getElementById("logout-btn").onclick=function(){ Store.auth.logout(); location.replace("giris.html"); };
+
+    dash(); prodRows(); annRows(); addAttRow();
+  });
+  </script>
+</body>
+</html>
