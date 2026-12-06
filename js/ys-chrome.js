@@ -195,6 +195,7 @@
               '<li class="d-flex gap-2 mb-2"><svg width="20" height="20"><use xlink:href="#mail"></use></svg> destek@yesilsepet.com</li>' +
               '<li class="d-flex gap-2"><svg width="20" height="20"><use xlink:href="#clock"></use></svg> Her gün 08:00 - 22:00</li>' +
             "</ul>" +
+            '<div class="ys-foot-map mt-3"><iframe src="https://www.google.com/maps?q=40.8228311,29.930956&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Yeşil Sepet Konum Haritası"></iframe></div>' +
           "</div>" +
         "</div>" +
       "</div>" +
